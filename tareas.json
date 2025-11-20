@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "texto": "Terminar Cursor Python",
+    "completada": false
+  },
+  {
+    "id": 2,
+    "texto": "Dormir antes de las 3am",
+    "completada": false
+  },
+  {
+    "id": 3,
+    "texto": "tomar agua antes de dormir",
+    "completada": true
+  }
+]

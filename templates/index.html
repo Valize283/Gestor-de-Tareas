@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis tareas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Gestor de tareas</h1>
+
+        <section class="nueva-tarea">
+            <h2>Nueva tarea</h2>
+            <form action="{{ url_for('agregar') }}" method="POST">
+                <input type="text" name="texto" placeholder="Descripción de la tarea" required>
+                <button type="submit">Agregar</button>
+            </form>
+        </section>
+
+        <section class="lista-tareas">
+            <h2>Listado</h2>
+            {% if tareas %}
+                <ul>
+                    {% for tarea in tareas %}
+                        <li class="{{ 'completada' if tarea.completada else '' }}">
+                            <span class="texto-tarea">{{ tarea.id }}. {{ tarea.texto }}</span>
+                            {% if not tarea.completada %}
+                                <form action="{{ url_for('completar', id_tarea=tarea.id) }}" method="POST">
+                                    <button type="submit">Marcar completada</button>
+                                </form>
+                            {% else %}
+                                <small>Completada</small>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No hay tareas todavía.</p>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>
+
